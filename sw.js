@@ -1,5 +1,5 @@
 /* Cache only public application assets. Never store broker data or API responses in CacheStorage. */
-const CACHE='my-capital-shell-14.1-preview';
+const CACHE='my-capital-shell-14.2';
 const ASSETS=['./index.html','./core14.js','./app14.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const allowed=new Set(ASSETS.map(x=>new URL(x,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
